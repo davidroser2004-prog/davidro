@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad! | Magia de Tierra de Osos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de color y fuentes */
+        :root {
+            --font-title: 'Cinzel', serif;
+            --font-quote: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --aurora-intensity: 0.7;
+            --aurora-speed: 14s;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #030712;
+            color: #f8fafc;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Fondo del cielo nocturno */
+        .night-sky {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at bottom, #0f2036 0%, #071120 45%, #02040a 100%);
+            z-index: -5;
+        }
+
+        /* Contenedor de la Aurora Boreal */
+        .aurora-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -3;
+            pointer-events: none;
+            transition: filter 1.2s ease, opacity 1.2s ease;
+        }
+
+        .aurora-container.intensified {
+            filter: saturate(1.7) brightness(1.35);
+        }
+
+        .aurora-ribbon {
+            position: absolute;
+            width: 160%;
+            height: 65%;
+            top: -15%;
+            left: -30%;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: var(--aurora-intensity);
+            mix-blend-mode: screen;
+            animation: auroraWave var(--aurora-speed) ease-in-out infinite alternate;
+            transition: opacity 1s ease;
+        }
+
+        .aurora-1 {
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.55) 0%, rgba(20, 184, 166, 0.25) 45%, transparent 75%);
+            transform: rotate(-8deg);
+            animation-duration: 16s;
+        }
+
+        .aurora-2 {
+            background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.45) 0%, rgba(56, 189, 248, 0.25) 40%, transparent 70%);
+            top: -5%;
+            transform: rotate(6deg);
+            animation-duration: 12s;
+            animation-delay: -4s;
+        }
+
+        .aurora-3 {
+            background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.45) 0%, rgba(168, 85, 247, 0.2) 50%, transparent 75%);
+            top: 2%;
+            transform: rotate(-4deg);
+            animation-duration: 20s;
+            animation-delay: -8s;
+        }
+
+        .aurora-4 {
+            background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.18) 0%, rgba(16, 185, 129, 0.22) 50%, transparent 75%);
+            top: -10%;
+            opacity: 0.4;
+            animation-duration: 18s;
+            animation-delay: -2s;
+        }
+
+        .aurora-container.intensified .aurora-4 {
+            opacity: 0.85;
+            background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.35) 0%, rgba(45, 212, 191, 0.4) 45%, rgba(139, 92, 246, 0.3) 70%, transparent 85%);
+        }
+
+        @keyframes auroraWave {
+            0% {
+                transform: translateY(0) translateX(-4%) rotate(-6deg) scaleY(1);
+            }
+            50% {
+                transform: translateY(6%) translateX(3%) rotate(4deg) scaleY(1.22);
+            }
+            100% {
+                transform: translateY(-3%) translateX(6%) rotate(-2deg) scaleY(0.95);
+            }
+        }
+
+        /* Canvas de estrellas, nieve y partículas mágicas */
+        #magic-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Paisaje de montañas y bosque */
+        .landscape-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: -1;
+            pointer-events: none;
+            line-height: 0;
+        }
+
+        .campfire-glow {
+            position: fixed;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60vw;
+            max-width: 700px;
+            height: 220px;
+            background: radial-gradient(ellipse at bottom, rgba(245, 158, 11, 0.38) 0%, rgba(217, 119, 6, 0.16) 40%, transparent 75%);
+            z-index: -1;
+            pointer-events: none;
+            animation: fireFlicker 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes fireFlicker {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(0.96); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+            100% { opacity: 0.8; transform: translateX(-50%) scale(0.98); }
+        }
+
+        /* Tipografía especial */
+        .font-title {
+            font-family: var(--font-title);
+        }
+
+        .font-quote {
+            font-family: var(--font-quote);
+        }
+
+        /* Brillo dorado en el título */
+        .golden-shimmer {
+            background: linear-gradient(90deg, #fde68a 0%, #ffffff 30%, #fbbf24 55%, #fef3c7 80%, #f59e0b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+            filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.35));
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Tarjeta Glassmorphism con borde dorado sutil */
+        .glass-card {
+            background: rgba(8, 18, 34, 0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(45, 212, 191, 0.08);
+        }
+
+        /* Estilo de los medallones de Tótems */
+        .totem-medallion {
+            background: radial-gradient(circle at 30% 25%, #5c3a21 0%, #3a2312 60%, #24140a 100%);
+            border: 2px solid #8c6239;
+            box-shadow: inset 0 2px 10px rgba(255, 215, 160, 0.2), 0 8px 22px rgba(0, 0, 0, 0.55);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .totem-medallion::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(251, 191, 36, 0.3);
+            pointer-events: none;
+            transition: border-color 0.4s ease;
+        }
+
+        .totem-card:hover .totem-medallion,
+        .totem-card.active .totem-medallion {
+            transform: translateY(-6px) scale(1.07);
+            border-color: var(--totem-color, #2dd4bf);
+            box-shadow:
+                0 0 26px var(--totem-glow, rgba(45, 212, 191, 0.65)),
+                inset 0 0 18px var(--totem-glow, rgba(45, 212, 191, 0.35)),
+                0 12px 28px rgba(0, 0, 0, 0.65);
+        }
+
+        .totem-card:hover .totem-medallion::before,
+        .totem-card.active .totem-medallion::before {
+            border-color: var(--totem-color, #fde68a);
+        }
+
+        .totem-card.active .totem-ring {
+            opacity: 1;
+            transform: scale(1.12);
+        }
+
+        .totem-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            border: 2px solid var(--totem-color, #2dd4bf);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+            box-shadow: 0 0 18px var(--totem-glow, rgba(45, 212, 191, 0.5));
+        }
+
+        /* Botón mágico de la aurora */
+        .btn-aurora {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(139, 92, 246, 0.3) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.28), inset 0 0 12px rgba(251, 191, 36, 0.15);
+            transition: all 0.35s ease;
+        }
+
+        .btn-aurora:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.45) 0%, rgba(139, 92, 246, 0.5) 100%);
+            border-color: #fde68a;
+            box-shadow: 0 0 32px rgba(251, 191, 36, 0.5), 0 0 50px rgba(45, 212, 191, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-aurora:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Animación de entrada suave del panel del tótem */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s ease forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between selection:bg-teal-500/30 selection:text-amber-200">
+
+    <!-- Cielo nocturno -->
+    <div class="night-sky"></div>
+
+    <!-- Aurora Boreal animada -->
+    <div id="aurora" class="aurora-container">
+        <div class="aurora-ribbon aurora-1"></div>
+        <div class="aurora-ribbon aurora-2"></div>
+        <div class="aurora-ribbon aurora-3"></div>
+        <div class="aurora-ribbon aurora-4"></div>
+    </div>
+
+    <!-- Canvas para estrellas parpadeantes, nieve y destellos mágicos -->
+    <canvas id="magic-canvas"></canvas>
+
+    <!-- Resplandor cálido navideño (fogata / luces doradas) -->
+    <div class="campfire-glow"></div>
+
+    <!-- Paisaje inferior: Silueta de montañas nevadas y pinos -->
+    <div class="landscape-wrapper">
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="w-full h-36 sm:h-48 md:h-64 block">
+            <defs>
+                <linearGradient id="mountainFar" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0d1b2a" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#040914" stop-opacity="1"/>
+                </linearGradient>
+                <linearGradient id="mountainSnow" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#1e293b" stop-opacity="0.05"/>
+                </linearGradient>
+                <linearGradient id="pineForeground" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#050b14"/>
+                    <stop offset="100%" stop-color="#02040a"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Montañas lejanas -->
+            <path d="M0,280 L0,180 L160,95 L310,165 L490,75 L690,170 L880,60 L1080,155 L1250,85 L1440,160 L1440,280 Z" fill="url(#mountainFar)"/>
+            <!-- Reflejo de nieve en cumbres -->
+            <path d="M160,95 L205,120 L175,118 L160,132 L140,115 Z" fill="url(#mountainSnow)"/>
+            <path d="M490,75 L545,105 L515,102 L492,120 L465,102 L440,108 Z" fill="url(#mountainSnow)"/>
+            <path d="M880,60 L935,92 L900,88 L882,110 L852,88 L825,95 Z" fill="url(#mountainSnow)"/>
+            <path d="M1250,85 L1300,112 L1272,110 L1252,126 L1225,108 Z" fill="url(#mountainSnow)"/>
+
+            <!-- Silueta de pinos del norte -->
+            <path fill="url(#pineForeground)" d="
+                M0,280 L0,210 L15,180 L30,210 L38,195 L50,220 L65,170 L85,220 L95,200 L110,228
+                L135,165 L155,215 L170,190 L190,230 L215,185 L235,235 L260,195 L285,240 L315,210
+                L340,242 L380,220 L410,248 L460,230 L510,252 L570,238 L640,255 L720,242 L800,254
+                L870,236 L940,250 L1000,228 L1045,245 L1085,205 L1115,240 L1145,188 L1175,235
+                L1205,175 L1235,228 L1265,190 L1290,225 L1320,168 L1350,218 L1375,182 L1400,220
+                L1420,195 L1440,225 L1440,280 Z" />
+
+            <!-- Pequeñas luces doradas navideñas en el borde inferior -->
+            <circle cx="715" cy="242" r="2.5" fill="#fbbf24" opacity="0.85"/>
+            <circle cx="725" cy="244" r="2" fill="#fde68a" opacity="0.7"/>
+            <circle cx="695" cy="247" r="1.8" fill="#f59e0b" opacity="0.75"/>
+            <circle cx="742" cy="246" r="1.6" fill="#fef08a" opacity="0.65"/>
+        </svg>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24 sm:pb-32 flex flex-col items-center text-center">
+
+        <!-- Emblema superior sutil -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-amber-300/25 backdrop-blur-sm mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs sm:text-sm tracking-[0.22em] uppercase text-amber-200/90 font-medium">Espíritus del Norte • Navidad</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-300 animate-pulse"></span>
+        </div>
+
+        <!-- 1. Título Principal -->
+        <h1 class="font-title text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wide golden-shimmer mb-4 leading-tight">
+            ¡Feliz Navidad!
+        </h1>
+
+        <p class="font-quote italic text-xl sm:text-2xl md:text-3xl text-teal-100/90 max-w-2xl mb-10 drop-shadow-md">
+            Que la magia de los Grandes Espíritus ilumine tu hogar y tu camino
+        </p>
+
+        <!-- 2. Tarjeta Central Destacada con la Frase -->
+        <section class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 max-w-3xl w-full mb-12 relative overflow-hidden">
+            <!-- Detalles decorativos en las esquinas -->
+            <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-amber-300/45 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-amber-300/45 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-amber-300/45 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-amber-300/45 rounded-br-lg"></div>
+
+            <!-- Icono de estrella del norte -->
+            <svg class="w-7 h-7 mx-auto mb-4 text-amber-300/90 drop-shadow-[0_0_8px_rgba(251,191,36,0.7)]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1l2.4 8.2L22 12l-7.6 2.8L12 23l-2.4-8.2L2 12l7.6-2.8L12 1z"/>
+            </svg>
+
+            <blockquote class="font-quote text-2xl sm:text-4xl md:text-[2.6rem] font-semibold italic leading-snug text-amber-50 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+                “Cuando amas a una persona, se queda en tu corazón para siempre.”
+            </blockquote>
+
+            <div class="mt-5 flex items-center justify-center gap-3 text-teal-200/80 text-xs sm:text-sm tracking-[0.2em] uppercase">
+                <span class="w-10 h-px bg-gradient-to-r from-transparent to-amber-300/60"></span>
+                <span>Tierra de Osos</span>
+                <span class="w-10 h-px bg-gradient-to-l from-transparent to-amber-300/60"></span>
+            </div>
+        </section>
+
+        <!-- Botón Mágico: Invocar la Aurora -->
+        <button id="invoke-aurora-btn" class="btn-aurora rounded-full px-8 py-3.5 mb-14 flex items-center gap-3 text-amber-100 font-title tracking-widest text-sm sm:text-base font-semibold cursor-pointer">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 4v3m1.5-1.5h-3M5 17v2m1-1H4"/>
+            </svg>
+            <span id="btn-text">Invocar la Aurora</span>
+        </button>
+
+        <!-- 3. Sección Interactiva de los Tótems de Tierra de Osos -->
+        <section class="w-full max-w-4xl">
+            <h2 class="font-title text-2xl sm:text-3xl text-amber-200 tracking-wider mb-2">
+                Los Tótems de los Grandes Espíritus
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300/85 mb-8">
+                Toca o pasa el cursor sobre cada tótem para descubrir su significado y su deseo navideño
+            </p>
+
+            <!-- Grid de Medallones -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5 sm:gap-6 mb-8 justify-items-center">
+
+                <!-- 1. Oso del Amor -->
+                <button class="totem-card active flex flex-col items-center group focus:outline-none cursor-pointer"
+                        data-totem="oso"
+                        style="--totem-color: #fbbf24; --totem-glow: rgba(251, 191, 36, 0.65);">
+                    <div class="relative mb-3">
+                        <div class="totem-ring"></div>
+                        <div class="totem-medallion w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center">
+                            <!-- SVG Oso estilizado -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-amber-200 group-hover:text-amber-100 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="19" cy="19" r="6"/>
+                                <circle cx="45" cy="19" r="6"/>
+                                <path d="M16 26c0-8 7-13 16-13s16 5 16 13c0 11-5 24-16 24S16 37 16 26z"/>
+                                <path d="M25 31h2m10 0h2"/>
+                                <path d="M28 38l4 3 4-3"/>
+                                <path d="M32 41v4"/>
+                                <path d="M25 22c3-2 11-2 14 0" stroke-opacity="0.6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-title text-xs sm:text-sm text-amber-100 font-semibold tracking-wide">Oso</span>
+                    <span class="text-[11px] uppercase tracking-widest text-amber-300/80 mt-0.5">Amor</span>
+                </button>
+
+                <!-- 2. Águila de la Guía -->
+                <button class="totem-card flex flex-col items-center group focus:outline-none cursor-pointer"
+                        data-totem="aguila"
+                        style="--totem-color: #2dd4bf; --totem-glow: rgba(45, 212, 191, 0.65);">
+                    <div class="relative mb-3">
+                        <div class="totem-ring"></div>
+                        <div class="totem-medallion w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center">
+                            <!-- SVG Águila estilizada -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-teal-200 group-hover:text-teal-100 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M32 14c-6 0-11 4-11 10 0 11 11 26 11 26s11-15 11-26c0-6-5-10-11-10z"/>
+                                <path d="M12 24l9 4m31-4l-9 4"/>
+                                <path d="M26 24c1.5-1.5 4.5-1.5 6 0 1.5-1.5 4.5-1.5 6 0"/>
+                                <path d="M28 31l4 6 4-6"/>
+                                <path d="M8 31l13-1m35 1l-13-1" stroke-opacity="0.7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-title text-xs sm:text-sm text-teal-100 font-semibold tracking-wide">Águila</span>
+                    <span class="text-[11px] uppercase tracking-widest text-teal-300/80 mt-0.5">Guía</span>
+                </button>
+
+                <!-- 3. Lobo de la Sabiduría -->
+                <button class="totem-card flex flex-col items-center group focus:outline-none cursor-pointer"
+                        data-totem="lobo"
+                        style="--totem-color: #a78bfa; --totem-glow: rgba(167, 139, 250, 0.65);">
+                    <div class="relative mb-3">
+                        <div class="totem-ring"></div>
+                        <div class="totem-medallion w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center">
+                            <!-- SVG Lobo estilizado -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-violet-200 group-hover:text-violet-100 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 26l4-14 10 9 10-9 4 14c3 6 2 14-4 20l-10 7-10-7c-6-6-7-14-4-20z"/>
+                                <path d="M25 32l3 2m11-2l-3 2"/>
+                                <path d="M28 41h8l-4 4z"/>
+                                <path d="M32 21v12" stroke-opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-title text-xs sm:text-sm text-violet-100 font-semibold tracking-wide">Lobo</span>
+                    <span class="text-[11px] uppercase tracking-widest text-violet-300/80 mt-0.5">Sabiduría</span>
+                </button>
+
+                <!-- 4. Salmón del Conocimiento -->
+                <button class="totem-card flex flex-col items-center group focus:outline-none cursor-pointer"
+                        data-totem="salmon"
+                        style="--totem-color: #38bdf8; --totem-glow: rgba(56, 189, 248, 0.65);">
+                    <div class="relative mb-3">
+                        <div class="totem-ring"></div>
+                        <div class="totem-medallion w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center">
+                            <!-- SVG Salmón estilizado -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-sky-200 group-hover:text-sky-100 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 32c8-12 22-14 34-4-12 10-26 8-34-4z" transform="rotate(-12 33 28)"/>
+                                <path d="M16 34l-7-7v14l7-7z"/>
+                                <path d="M28 24l4-6 5 6"/>
+                                <circle cx="43" cy="27" r="1.5" fill="currentColor"/>
+                                <path d="M26 33c4 2 9 2 13 0" stroke-opacity="0.6"/>
+                                <path d="M20 44c8 4 16 4 24 0" stroke-opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-title text-xs sm:text-sm text-sky-100 font-semibold tracking-wide">Salmón</span>
+                    <span class="text-[11px] uppercase tracking-widest text-sky-300/80 mt-0.5">Conocimiento</span>
+                </button>
+
+                <!-- 5. Carnero del Liderazgo -->
+                <button class="totem-card flex flex-col items-center group focus:outline-none cursor-pointer col-span-2 sm:col-span-1"
+                        data-totem="carnero"
+                        style="--totem-color: #34d399; --totem-glow: rgba(52, 211, 153, 0.65);">
+                    <div class="relative mb-3">
+                        <div class="totem-ring"></div>
+                        <div class="totem-medallion w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center">
+                            <!-- SVG Carnero estilizado -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-emerald-200 group-hover:text-emerald-100 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 28c-6 0-10-4-10-9s4-8 9-8c6 0 11 5 11 11"/>
+                                <path d="M42 28c6 0 10-4 10-9s-4-8-9-8c-6 0-11 5-11 11"/>
+                                <path d="M23 26c0-2 4-4 9-4s9 2 9 4l-3 17c-1 5-4 8-6 8s-5-3-6-8l-3-17z"/>
+                                <path d="M28 33h1m6 0h1"/>
+                                <path d="M29 42l3 2 3-2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-title text-xs sm:text-sm text-emerald-100 font-semibold tracking-wide">Carnero</span>
+                    <span class="text-[11px] uppercase tracking-widest text-emerald-300/80 mt-0.5">Liderazgo</span>
+                </button>
+            </div>
+
+            <!-- Panel descriptivo del tótem seleccionado -->
+            <div id="totem-detail" class="glass-card rounded-2xl p-6 sm:p-8 text-left transition-all duration-500 border-amber-300/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <span id="totem-badge" class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)]"></span>
+                        <h3 id="totem-title" class="font-title text-xl sm:text-2xl text-amber-100 font-bold tracking-wide">
+                            El Oso del Amor (Kenai)
+                        </h3>
+                    </div>
+                    <span id="totem-meaning" class="text-xs uppercase tracking-[0.22em] px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 w-fit">
+                        Significado: Amor
+                    </span>
+                </div>
+                <p id="totem-desc" class="text-slate-200/90 text-sm sm:text-base leading-relaxed mb-3">
+                    Representa el amor más puro y verdadero, capaz de transformar el corazón y unir a las personas más allá de cualquier diferencia. Es el vínculo eterno que nos recuerda que nunca caminamos solos.
+                </p>
+                <p id="totem-wish" class="font-quote italic text-lg sm:text-xl text-amber-200/95">
+                    “Deseo navideño: Que esta Navidad tu hogar se llene de abrazos sinceros y del amor que permanece para siempre en el corazón.”
+                </p>
+            </div>
+        </section>
+
+        <!-- Firma / Pie de página -->
+        <footer class="mt-14 text-xs sm:text-sm text-teal-100/60 tracking-widest uppercase">
+            Con cariño y la luz de los Grandes Espíritus • Feliz Navidad
+        </footer>
+    </main>
+
+    <!-- Lógica Interactiva y Animaciones de Partículas -->
+    <script>
+        // Datos de los Tótems de Tierra de Osos
+        const totemsData = {
+            oso: {
+                title: 'El Oso del Amor (Kenai)',
+                meaning: 'Significado: Amor',
+                desc: 'Representa el amor más puro y verdadero, capaz de transformar el corazón y unir a las personas más allá de cualquier diferencia. Es el vínculo eterno que nos recuerda que nunca caminamos solos.',
+                wish: '“Deseo navideño: Que esta Navidad tu hogar se llene de abrazos sinceros y del amor que permanece para siempre en el corazón.”',
+                color: '#fbbf24',
+                glow: 'rgba(251, 191, 36, 0.9)'
+            },
+            aguila: {
+                title: 'El Águila de la Guía (Sitka)',
+                meaning: 'Significado: Guía',
+                desc: 'Vuela sobre las montañas más altas para mostrarnos el camino correcto. Simboliza la protección de quienes nos cuidan desde lo alto y nos inspiran a ser nuestra mejor versión.',
+                wish: '“Deseo navideño: Que una luz brillante guíe cada uno de tus pasos en este nuevo año y te lleve siempre hacia la paz.”',
+                color: '#2dd4bf',
+                glow: 'rgba(45, 212, 191, 0.9)'
+            },
+            lobo: {
+                title: 'El Lobo de la Sabiduría (Denahi)',
+                meaning: 'Significado: Sabiduría',
+                desc: 'Representa la sabiduría que nace de escuchar al corazón, aprender de cada experiencia y cuidar con lealtad de nuestra manada. Nos enseña a perdonar y crecer juntos.',
+                wish: '“Deseo navideño: Que tengas serenidad en los momentos difíciles y sabiduría para valorar lo verdaderamente importante.”',
+                color: '#a78bfa',
+                glow: 'rgba(167, 139, 250, 0.9)'
+            },
+            salmon: {
+                title: 'El Salmón del Conocimiento',
+                meaning: 'Significado: Conocimiento',
+                desc: 'Nada contra corriente con determinación, recordándonos que cada desafío trae una enseñanza valiosa y que la perseverancia abre caminos hacia la abundancia.',
+                wish: '“Deseo navideño: Que el próximo año te regale nuevos aprendizajes, sueños cumplidos y la fuerza para alcanzar tus metas.”',
+                color: '#38bdf8',
+                glow: 'rgba(56, 189, 248, 0.9)'
+            },
+            carnero: {
+                title: 'El Carnero del Liderazgo',
+                meaning: 'Significado: Liderazgo',
+                desc: 'Con paso firme en las alturas nevadas, simboliza el coraje, la integridad y la capacidad de inspirar a los demás con el ejemplo y la bondad.',
+                wish: '“Deseo navideño: Que nunca te falte la valentía para seguir tus convicciones e iluminar la vida de quienes te rodean.”',
+                color: '#34d399',
+                glow: 'rgba(52, 211, 153, 0.9)'
+            }
+        };
+
+        // Selección de elementos del DOM
+        const totemCards = document.querySelectorAll('.totem-card');
+        const detailPanel = document.getElementById('totem-detail');
+        const badgeEl = document.getElementById('totem-badge');
+        const titleEl = document.getElementById('totem-title');
+        const meaningEl = document.getElementById('totem-meaning');
+        const descEl = document.getElementById('totem-desc');
+        const wishEl = document.getElementById('totem-wish');
+
+        function activateTotem(key) {
+            const data = totemsData[key];
+            if (!data) return;
+
+            totemCards.forEach(card => {
+                card.classList.toggle('active', card.dataset.totem === key);
+            });
+
+            // Animación suave de actualización
+            detailPanel.classList.remove('animate-fade-up');
+            void detailPanel.offsetWidth; // Reiniciar animación
+            detailPanel.classList.add('animate-fade-up');
+
+            badgeEl.style.backgroundColor = data.color;
+            badgeEl.style.boxShadow = `0 0 14px ${data.glow}`;
+            titleEl.textContent = data.title;
+            meaningEl.textContent = data.meaning;
+            meaningEl.style.borderColor = data.color;
+            meaningEl.style.color = data.color;
+            descEl.textContent = data.desc;
+            wishEl.textContent = data.wish;
+            detailPanel.style.borderColor = `${data.color}66`;
+        }
+
+        totemCards.forEach(card => {
+            card.addEventListener('click', () => activateTotem(card.dataset.totem));
+            card.addEventListener('mouseenter', () => activateTotem(card.dataset.totem));
+        });
+
+        // --- Canvas Mágico: Estrellas, Copos de Nieve y Destellos de la Aurora ---
+        const canvas = document.getElementById('magic-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        let snowflakes = [];
+        let sparkles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initScene();
+        }
+
+        function initScene() {
+            // Estrellas parpadeantes
+            const starCount = Math.min(130, Math.floor((width * height) / 9000));
+            stars = Array.from({ length: starCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * (height * 0.78),
+                radius: Math.random() * 1.6 + 0.4,
+                alpha: Math.random(),
+                speed: Math.random() * 0.018 + 0.004
+            }));
+
+            // Copos de nieve suaves
+            const snowCount = Math.min(90, Math.floor((width * height) / 14000));
+            snowflakes = Array.from({ length: snowCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.6 + 0.9,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.65 + 0.25,
+                sway: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function spawnSparkleBurst() {
+            const colors = ['#fde68a', '#fbbf24', '#2dd4bf', '#6ee7b7', '#c4b5fd', '#ffffff'];
+            for (let i = 0; i < 65; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.2;
+                sparkles.push({
+                    x: width * 0.5 + (Math.random() - 0.5) * 180,
+                    y: height * 0.35 + (Math.random() - 0.5) * 120,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    size: Math.random() * 3.5 + 1.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1,
+                    decay: Math.random() * 0.015 + 0.008
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Dibujar estrellas
+            for (const s of stars) {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(248, 250, 252, ${Math.max(0, Math.min(1, s.alpha))})`;
+                ctx.fill();
+            }
+
+            // Dibujar nieve
+            for (const f of snowflakes) {
+                f.sway += 0.015;
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.sway) * 0.35;
+
+                if (f.y > height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width + 10) f.x = -10;
+                if (f.x < -10) f.x = width + 10;
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(226, 232, 240, ${f.opacity})`;
+                ctx.fill();
+            }
+
+            // Dibujar destellos mágicos
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const sp = sparkles[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.035; // gravedad suave
+                sp.life -= sp.decay;
+
+                if (sp.life <= 0) {
+                    sparkles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = sp.life;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                ctx.fillStyle = sp.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = sp.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Botón "Invocar la Aurora"
+        const auroraEl = document.getElementById('aurora');
+        const invokeBtn = document.getElementById('invoke-aurora-btn');
+        const btnText = document.getElementById('btn-text');
+        let auroraTimer;
+
+        invokeBtn.addEventListener('click', () => {
+            auroraEl.classList.add('intensified');
+            spawnSparkleBurst();
+            btnText.textContent = '¡La Aurora Brilla!';
+
+            clearTimeout(auroraTimer);
+            auroraTimer = setTimeout(() => {
+                auroraEl.classList.remove('intensified');
+                btnText.textContent = 'Invocar la Aurora';
+            }, 5500);
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
